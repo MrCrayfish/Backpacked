@@ -105,6 +105,16 @@ public class InteractWithEntityChallenge extends Challenge
                     }
                 });
             });
+
+            // Throwing a gold ingot on the ground for a piglin to pick up is the other way to
+            // barter, and it does not go through a player interaction, so count it here as well.
+            BackpackedEvents.PIGLIN_BARTER.register((piglin, player, stack) -> {
+                UnlockManager.getIncompleteTrackers(player, Tracker.class).forEach(tracker -> {
+                    if(tracker.test(player, piglin, stack)) {
+                        tracker.increment(player);
+                    }
+                });
+            });
         }
     }
 }
