@@ -46,7 +46,14 @@ public record AddonMetadata(Component name, Component description, Component aut
 
                 if(sectionOptional.isEmpty())
                 {
-                    Constants.LOG.error("Failed to read metadata for Backpacked addon '{}'. Skipping resource", info.id());
+                    if(resources.getRootResource(FILE_NAME) == null)
+                    {
+                        Constants.LOG.debug("Skipping pack '{}' as it is not a Backpacked addon", info.id());
+                    }
+                    else
+                    {
+                        Constants.LOG.error("Failed to read metadata for Backpacked addon '{}'. Skipping resource", info.id());
+                    }
                     return Optional.empty();
                 }
 
