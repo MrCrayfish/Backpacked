@@ -22,6 +22,7 @@
         "common.MobMixin",
         "common.PackDetectorMixin",
         "common.PackMixin",
+        "common.PiglinAiMixin",
         "common.PlayerInteractTriggerMixin",
         "common.PlayerInventoryMixin",
         "common.PlayerMixin",

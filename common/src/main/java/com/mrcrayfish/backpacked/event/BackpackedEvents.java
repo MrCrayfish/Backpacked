@@ -63,4 +63,8 @@ public class BackpackedEvents
     public static final FrameworkEvent<MerchantTrade> MERCHANT_TRADE = new FrameworkEvent<>(listeners -> (merchant, player, stack) -> {
         listeners.forEach(listener -> listener.handle(merchant, player, stack));
     });
+
+    public static final FrameworkEvent<PiglinBarter> PIGLIN_BARTER = new FrameworkEvent<>(listeners -> (piglin, player, stack) -> {
+        listeners.forEach(listener -> listener.handle(piglin, player, stack));
+    });
 }
